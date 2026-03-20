@@ -1,0 +1,5 @@
+{
+  "name": "PopeyeVerse AI",
+  "description": "An AI-powered web application that transforms your static images into short, dynamic, and cinematic videos. Upload an image, add an optional prompt, select a style, and generate a unique video.",
+  "requestFramePermissions": []
+}
