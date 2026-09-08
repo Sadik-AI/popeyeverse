@@ -1,45 +1,137 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%2300f2fe'/><stop offset='100%' stop-color='%234facfe'/></linearGradient></defs><rect width='100' height='100' rx='25' fill='%23080b14'/><circle cx='50' cy='50' r='36' fill='url(%23g)'/><polygon points='43,35 68,50 43,65' fill='%23080b14'/></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PopeyeVerse AI | Image-to-Video Generator</title>
+    <title>PopeyeVerse Studio Pro | Next-Gen AI Cinema & Video Engine</title>
+    <meta name="description" content="Generate ultra-high-definition cinematic AI videos from images and text prompts with 3D camera controls, neural motion synthesis, and spatial audio fx." />
+    
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Outfit & Space Grotesk & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-      body {
-        font-family: 'Poppins', sans-serif;
-      }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     <script>
       tailwind.config = {
+        darkMode: 'class',
         theme: {
           extend: {
             colors: {
-              'popeye-blue': '#005c99',
+              popeye: {
+                dark: '#060911',
+                card: '#0c1220',
+                surface: '#111a2e',
+                border: '#1e2d4a',
+                cyan: '#00f2fe',
+                blue: '#0066ff',
+                electric: '#4facfe',
+                neon: '#38bdf8',
+                violet: '#8b5cf6',
+                purple: '#a855f7',
+                pink: '#ec4899',
+              }
             },
             fontFamily: {
-              poppins: ['Poppins', 'sans-serif'],
+              sans: ['Outfit', 'sans-serif'],
+              display: ['Space Grotesk', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
             },
+            boxShadow: {
+              'neon-cyan': '0 0 25px -5px rgba(0, 242, 254, 0.35)',
+              'neon-blue': '0 0 30px -5px rgba(79, 172, 254, 0.4)',
+              'neon-purple': '0 0 25px -5px rgba(168, 85, 247, 0.35)',
+              'inner-glow': 'inset 0 1px 1px 0 rgba(255, 255, 255, 0.1)',
+            },
+            animation: {
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'glow-line': 'glowLine 3s ease-in-out infinite',
+              'float': 'float 6s ease-in-out infinite',
+            },
+            keyframes: {
+              glowLine: {
+                '0%, 100%': { opacity: '0.4', transform: 'scaleX(0.95)' },
+                '50%': { opacity: '1', transform: 'scaleX(1.05)' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-6px)' },
+              }
+            }
           }
         }
       }
     </script>
-  <script type="importmap">
-{
-  "imports": {
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "react": "https://aistudiocdn.com/react@^19.2.0"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
-</head>
-  <body class="bg-gray-50">
+
+    <style>
+      body {
+        font-family: 'Outfit', sans-serif;
+        background-color: #060911;
+        color: #e2e8f0;
+        overflow-x: hidden;
+      }
+      
+      /* Custom Glassmorphism & Scrollbars */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #060911;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1e2d4a;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #00f2fe;
+      }
+
+      .glass-panel {
+        background: rgba(12, 18, 32, 0.75);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .glass-card {
+        background: rgba(17, 26, 46, 0.6);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .glass-card:hover {
+        border-color: rgba(0, 242, 254, 0.3);
+      }
+
+      .glow-border {
+        position: relative;
+      }
+      .glow-border::after {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(135deg, rgba(0,242,254,0.6), rgba(139,92,246,0.2), transparent);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+      }
+
+      .cyber-grid {
+        background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                          linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        background-size: 32px 32px;
+      }
+    </style>
+  </head>
+  <body class="bg-[#060911] text-slate-200 min-h-screen selection:bg-cyan-500 selection:text-black">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>
